@@ -30,7 +30,7 @@
 // Internal constants
 namespace {
 constexpr int hPaddingInSelection = 8;
-constexpr int cornerRadius = 6;
+constexpr int cornerRadius = 10;
 constexpr int topHintButtonY = 345;
 constexpr int mainMenuIconSize = 32;
 int coverWidth = 0;
@@ -64,6 +64,22 @@ const uint8_t* iconForName(UIIcon icon) {
   }
 }
 }  // namespace
+
+const uint8_t* LyraTheme::iconBitmap(UIIcon icon) { return iconForName(icon); }
+
+void LyraTheme::drawScaledIcon(const GfxRenderer& renderer, UIIcon icon, int x, int y, int scale, bool black) {
+  const uint8_t* bmp = iconForName(icon);
+  if (!bmp) return;
+  // Same pixel mapping as GfxRenderer::drawIcon (bit 0 = ink, rotated for Portrait).
+  const int rowBytes = (menuIconSize + 7) / 8;
+  for (int row = 0; row < menuIconSize; row++) {
+    for (int col = 0; col < menuIconSize; col++) {
+      if (((bmp[row * rowBytes + (col >> 3)] >> (7 - (col & 7))) & 1) == 0) {
+        renderer.fillRect(x + (menuIconSize - 1 - row) * scale, y + col * scale, scale, scale, black);
+      }
+    }
+  }
+}
 
 void LyraTheme::fillBatteryIcon(const GfxRenderer& renderer, Rect rect, uint16_t percentage) const {
   const bool charging = gpio.isUsbConnected();
@@ -117,7 +133,6 @@ void LyraTheme::drawButtonHints(GfxRenderer& renderer, const char* btn1, const c
 
   const int pageHeight = renderer.getScreenHeight();
   constexpr int buttonWidth = 80;
-  constexpr int smallButtonHeight = 15;
   constexpr int buttonHeight = LyraMetrics::values.buttonHintsHeight;
   constexpr int buttonY = LyraMetrics::values.buttonHintsHeight;  // Distance from bottom
   // Keyed to the portrait panel width: the 528-wide X3 gets more spacing than
@@ -138,14 +153,8 @@ void LyraTheme::drawButtonHints(GfxRenderer& renderer, const char* btn1, const c
       renderer.drawRoundedRect(x, pageHeight - buttonY, buttonWidth, buttonHeight, 1, cornerRadius, true, true, false,
                                false, true);
       drawHintLabel(renderer, SMALL_FONT_ID, labels[i], x, buttonWidth, pageHeight - buttonY, buttonHeight);
-    } else {
-      // Draw the filled background and border for a SMALL-sized button
-      renderer.fillRoundedRect(x, pageHeight - smallButtonHeight, buttonWidth, smallButtonHeight, cornerRadius,
-                               grayscale ? Color::Black : Color::White);
-      if (grayscale) continue;
-      renderer.drawRoundedRect(x, pageHeight - smallButtonHeight, buttonWidth, smallButtonHeight, 1, cornerRadius, true,
-                               true, false, false, true);
     }
+    // Unused buttons draw nothing: a cleaner footer than empty stub tabs.
   }
 
   renderer.setOrientation(orig_orientation);
@@ -263,20 +272,15 @@ void LyraTheme::drawRecentBookCover(GfxRenderer& renderer, Rect rect, const std:
     bool bookSelected = (selectorIndex == 0);
 
     int tileX = rect.x + LyraMetrics::values.contentSidePadding;
-    int textWidth = tileWidth - 2 * hPaddingInSelection - LyraMetrics::values.verticalSpacing - coverWidth;
+    int textWidth = tileWidth - 3 * hPaddingInSelection - LyraMetrics::values.verticalSpacing - coverWidth;
 
-    if (bookSelected) {
-      // Draw selection box
-      renderer.fillRoundedRect(tileX, tileY, tileWidth, hPaddingInSelection, cornerRadius, true, true, false, false,
-                               Color::LightGray);
-      renderer.fillRectDither(tileX, tileY + hPaddingInSelection, hPaddingInSelection,
-                              LyraMetrics::values.homeCoverHeight, Color::LightGray);
-      renderer.fillRectDither(tileX + hPaddingInSelection + coverWidth, tileY + hPaddingInSelection,
-                              tileWidth - hPaddingInSelection - coverWidth, LyraMetrics::values.homeCoverHeight,
-                              Color::LightGray);
-      renderer.fillRoundedRect(tileX, tileY + LyraMetrics::values.homeCoverHeight + hPaddingInSelection, tileWidth,
-                               hPaddingInSelection, cornerRadius, false, false, true, true, Color::LightGray);
-    }
+    // Outlined card; when selected the text panel inverts (black, white text).
+    const int panelX = tileX + hPaddingInSelection + coverWidth + LyraMetrics::values.verticalSpacing / 2;
+    const int panelW = tileX + tileWidth - hPaddingInSelection - panelX;
+    renderer.drawRoundedRect(tileX, tileY, tileWidth, tileHeight, bookSelected ? 2 : 1, cornerRadius, true);
+    renderer.fillRoundedRect(panelX, tileY + hPaddingInSelection, panelW, LyraMetrics::values.homeCoverHeight,
+                             cornerRadius, bookSelected ? Color::Black : Color::White);
+    const bool ink = !bookSelected;
 
     auto titleLines = renderer.wrappedText(UI_12_FONT_ID, book.title.c_str(), textWidth, 3, EpdFontFamily::BOLD);
 
@@ -287,7 +291,7 @@ void LyraTheme::drawRecentBookCover(GfxRenderer& renderer, Rect rect, const std:
     const int authorHeight = book.author.empty() ? 0 : smallLineHeight * 3 / 2;
     constexpr int progressGap = 12;
     constexpr int barGap = 2;
-    constexpr int barHeight = 4;
+    constexpr int barHeight = 6;
     const bool showProgress =
         progress >= 0 && textWidth >= renderer.getTextWidth(UI_10_FONT_ID, "100%", EpdFontFamily::BOLD);
     const int progressHeight = showProgress ? progressGap + smallLineHeight + barGap + barHeight : 0;
@@ -295,23 +299,23 @@ void LyraTheme::drawRecentBookCover(GfxRenderer& renderer, Rect rect, const std:
     int titleY = tileY + tileHeight / 2 - totalBlockHeight / 2;
     const int textX = tileX + hPaddingInSelection + coverWidth + LyraMetrics::values.verticalSpacing;
     for (const auto& line : titleLines) {
-      renderer.drawText(UI_12_FONT_ID, textX, titleY, line.c_str(), true, EpdFontFamily::BOLD);
+      renderer.drawText(UI_12_FONT_ID, textX, titleY, line.c_str(), ink, EpdFontFamily::BOLD);
       titleY += titleLineHeight;
     }
     if (!book.author.empty()) {
       titleY += smallLineHeight / 2;
-      renderer.drawText(UI_10_FONT_ID, textX, titleY, author.c_str(), true);
+      renderer.drawText(UI_10_FONT_ID, textX, titleY, author.c_str(), ink);
       titleY += smallLineHeight;
     }
     if (showProgress) {
       const int progressY = titleY + progressGap;
       char label[12];
       snprintf(label, sizeof(label), "%d%%", progress);
-      renderer.drawText(UI_10_FONT_ID, textX, progressY, label, true, EpdFontFamily::BOLD);
+      renderer.drawText(UI_10_FONT_ID, textX, progressY, label, ink, EpdFontFamily::BOLD);
       const int barY = progressY + smallLineHeight + barGap;
-      renderer.drawRect(textX, barY, textWidth, barHeight);
-      renderer.fillRect(textX + 1, barY + 1, textWidth - 2, barHeight - 2, false);
-      renderer.fillRect(textX + 1, barY + 1, (textWidth - 2) * progress / 100, barHeight - 2);
+      renderer.fillRoundedRect(textX, barY, textWidth, barHeight, barHeight / 2, ink ? Color::LightGray : Color::DarkGray);
+      renderer.fillRoundedRect(textX, barY, std::max(barHeight, textWidth * progress / 100), barHeight, barHeight / 2,
+                               ink ? Color::Black : Color::White);
     }
   } else {
     drawEmptyRecents(renderer, rect);
@@ -329,6 +333,46 @@ void LyraTheme::drawEmptyRecents(const GfxRenderer& renderer, const Rect rect) c
 void LyraTheme::drawButtonMenu(GfxRenderer& renderer, Rect rect, int buttonCount, int selectedIndex,
                                const std::function<std::string(int index)>& buttonLabel,
                                const std::function<UIIcon(int index)>& rowIcon) const {
+  // Button boards: 2-column tile grid with large icons. Touch boards keep rows,
+  // because HomeActivity hit-tests the menu as rows.
+  if (!gpio.hasTouch() && buttonCount > 0) {
+    constexpr int cols = 2;
+    constexpr int gap = 10;
+    constexpr int iconScale = 2;
+    const int rows = (buttonCount + cols - 1) / cols;
+    const int x0 = rect.x + LyraMetrics::values.contentSidePadding;
+    const int gridW = rect.width - LyraMetrics::values.contentSidePadding * 2;
+    const int bottom = renderer.getScreenHeight() - LyraMetrics::values.buttonHintsHeight - 12;
+    const int tileH = std::min(150, (bottom - rect.y - gap * (rows - 1)) / rows);
+    const int lineHeight = renderer.getLineHeight(UI_12_FONT_ID);
+    const int iconPx = mainMenuIconSize * iconScale;
+    for (int i = 0; i < buttonCount; ++i) {
+      const int r = i / cols, c = i % cols;
+      const bool lastOdd = (i == buttonCount - 1) && (buttonCount % cols);
+      const int tileW = lastOdd ? gridW : (gridW - gap) / cols;
+      const Rect t{x0 + (lastOdd ? 0 : c * (tileW + gap)), rect.y + r * (tileH + gap), tileW, tileH};
+      const bool selected = selectedIndex == i;
+      if (selected) {
+        renderer.fillRoundedRect(t.x, t.y, t.width, t.height, cornerRadius, Color::Black);
+      } else {
+        renderer.drawRoundedRect(t.x, t.y, t.width, t.height, 1, cornerRadius, true);
+      }
+      const uint8_t* bmp = rowIcon ? iconForName(rowIcon(i)) : nullptr;  // null = label only
+      const bool hasIcon = bmp && tileH >= iconPx + lineHeight + 24;
+      const int blockH = (hasIcon ? iconPx + 10 : 0) + lineHeight;
+      int y = t.y + (t.height - blockH) / 2;
+      if (hasIcon) {
+        drawScaledIcon(renderer, rowIcon(i), t.x + (t.width - iconPx) / 2, y, iconScale, !selected);
+        y += iconPx + 10;
+      }
+      const std::string label =
+          renderer.truncatedText(UI_12_FONT_ID, buttonLabel(i).c_str(), t.width - 16, EpdFontFamily::BOLD);
+      const int w = renderer.getTextWidth(UI_12_FONT_ID, label.c_str(), EpdFontFamily::BOLD);
+      renderer.drawText(UI_12_FONT_ID, t.x + (t.width - w) / 2, y, label.c_str(), !selected, EpdFontFamily::BOLD);
+    }
+    return;
+  }
+
   for (int i = 0; i < buttonCount; ++i) {
     int tileWidth = rect.width - LyraMetrics::values.contentSidePadding * 2;
     Rect tileRect = Rect{rect.x + LyraMetrics::values.contentSidePadding,
@@ -338,7 +382,13 @@ void LyraTheme::drawButtonMenu(GfxRenderer& renderer, Rect rect, int buttonCount
     const bool selected = selectedIndex == i;
 
     if (selected) {
-      renderer.fillRoundedRect(tileRect.x, tileRect.y, tileRect.width, tileRect.height, cornerRadius, Color::LightGray);
+      renderer.fillRoundedRect(tileRect.x, tileRect.y, tileRect.width, tileRect.height, cornerRadius, Color::Black);
+    } else {
+      // Hairline between rows keeps the menu readable without boxes.
+      const int ruleY = tileRect.y + tileRect.height + LyraMetrics::values.menuSpacing / 2;
+      if (i + 1 < buttonCount && selectedIndex != i + 1) {
+        renderer.drawLine(tileRect.x + 16, ruleY, tileRect.x + tileRect.width - 16, ruleY, true);
+      }
     }
 
     std::string labelStr = buttonLabel(i);
@@ -351,11 +401,11 @@ void LyraTheme::drawButtonMenu(GfxRenderer& renderer, Rect rect, int buttonCount
       UIIcon icon = rowIcon(i);
       const uint8_t* iconBitmap = iconForName(icon);
       if (iconBitmap != nullptr) {
-        renderer.drawIcon(iconBitmap, textX, textY, mainMenuIconSize);
+        renderer.drawIcon(iconBitmap, textX, textY, mainMenuIconSize, !selected);
         textX += mainMenuIconSize + hPaddingInSelection + 2;
       }
     }
 
-    renderer.drawText(UI_12_FONT_ID, textX, textY, label, true);
+    renderer.drawText(UI_12_FONT_ID, textX, textY, label, !selected);
   }
 }

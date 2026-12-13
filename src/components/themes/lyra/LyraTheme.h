@@ -4,7 +4,8 @@
 
 class GfxRenderer;
 
-// Lyra theme metrics (zero runtime cost)
+// Lyra theme metrics (zero runtime cost). "Fresh" restyle: hairline rules,
+// softer 10 px corners, roomier rows and margins.
 namespace LyraMetrics {
 constexpr ThemeMetrics values = {.batteryWidth = 16,
                                  .batteryHeight = 12,
@@ -13,27 +14,27 @@ constexpr ThemeMetrics values = {.batteryWidth = 16,
                                  .topPadding = 10,
                                  .batteryBarHeight = 20,
                                  .headerHeight = 84,
-                                 .verticalSpacing = 16,
+                                 .verticalSpacing = 14,
                                  .previewPadding = 12,
                                  .previewHeightPercent = 30,
-                                 .contentSidePadding = 20,
-                                 .listRowHeight = 40,
-                                 .listWithSubtitleRowHeight = 60,
+                                 .contentSidePadding = 24,
+                                 .listRowHeight = 46,
+                                 .listWithSubtitleRowHeight = 64,
                                  .listRowGap = 0,
-                                 .listRowRadius = 6,
-                                 .listInset = 20,
-                                 .listSidePadding = 8,
-                                 .listSelectionStyle = 1,  // light pill
+                                 .listRowRadius = 10,
+                                 .listInset = 16,
+                                 .listSidePadding = 12,
+                                 .listSelectionStyle = 0,  // invert fill: crisp black row on e-ink
                                  .listScrollWidth = 4,
                                  .listScrollSide = 0,
                                  .listTitleBold = false,
-                                 .headerSidePadding = 18,
-                                 .headerUnderlineSize = 3,
+                                 .headerSidePadding = 24,
+                                 .headerUnderlineSize = 1,
                                  .headerTitleAlign = 0,  // left
                                  .headerBatterySide = 0,
                                  .headerClockCentered = false,
-                                 .menuRowHeight = 64,
-                                 .menuSpacing = 8,
+                                 .menuRowHeight = 56,
+                                 .menuSpacing = 6,
                                  .tabSpacing = 8,
                                  .tabBarHeight = 48,
                                  .scrollBarWidth = 4,
@@ -51,7 +52,7 @@ constexpr ThemeMetrics values = {.batteryWidth = 16,
                                  .statusBarHorizontalMargin = 5,
                                  .statusBarVerticalMargin = 19,
                                  .keyboardKeyHeight = 56,
-                                 .keyboardKeySpacing = 0,
+                                 .keyboardKeySpacing = 3,
                                  .keyboardCenteredText = false,
                                  .keyboardVerticalOffset = -7,
                                  .keyboardTextFieldWidthPercent = 85,
@@ -59,8 +60,8 @@ constexpr ThemeMetrics values = {.batteryWidth = 16,
                                  .popupTopOffsetRatio = 0.165f,
                                  .popupMarginX = 16,
                                  .popupMarginY = 12,
-                                 .popupFrameThickness = 2,
-                                 .popupCornerRadius = 6,
+                                 .popupFrameThickness = 1,
+                                 .popupCornerRadius = 10,
                                  .popupTextBold = false,
                                  .popupTextInverted = false,
                                  .popupTextBaselineOffsetY = -2,
@@ -70,16 +71,16 @@ constexpr ThemeMetrics values = {.batteryWidth = 16,
                                  .popupProgressFillInverted = false,
                                  .popupProgressOutlineInverted = false,
                                  .optionPopupItemSpacing = 8,
-                                 .optionPopupInnerPadding = 20,
+                                 .optionPopupInnerPadding = 24,
                                  .optionPopupSelectionVPadding = 12,
                                  .optionPopupDialogSideMargin = 20,
                                  .textFieldHorizontalPadding = 6,
                                  .textFieldNormalThickness = 1,
                                  .textFieldCursorThickness = 3,
                                  .textFieldLineEndOffset = 0,
-                                 .controlRadius = 6,
-                                 .sheetRadius = 6,
-                                 .capsuleRadius = 6};
+                                 .controlRadius = 10,
+                                 .sheetRadius = 10,
+                                 .capsuleRadius = 10};
 }  // namespace LyraMetrics
 
 class LyraTheme : public BaseTheme {
@@ -99,4 +100,10 @@ class LyraTheme : public BaseTheme {
                            std::function<bool()> storeCoverBuffer, int progress) const override;
   void drawEmptyRecents(const GfxRenderer& renderer, const Rect rect) const;
   bool showsFileIcons() const override { return true; }
+
+ protected:
+  static constexpr int menuIconSize = 32;
+  static const uint8_t* iconBitmap(UIIcon icon);
+  // Draws a menu icon with each pixel as a scale x scale block (white when !black).
+  static void drawScaledIcon(const GfxRenderer& renderer, UIIcon icon, int x, int y, int scale, bool black);
 };

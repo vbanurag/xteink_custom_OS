@@ -1,0 +1,6 @@
+{
+  "url": "http://192.168.1.10:4000/v1/chat/completions",
+  "model": "local",
+  "key": "sk-change-me",
+  "system": "Answer briefly in plain text, no markdown."
+}

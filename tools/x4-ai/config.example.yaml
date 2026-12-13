@@ -1,0 +1,21 @@
+# LiteLLM proxy for the Xteink X4 "Ask AI" app. The X4 asks for model "local".
+# Swap any entry for a cloud model (e.g. anthropic/claude-sonnet-5-5 with ANTHROPIC_API_KEY set).
+model_list:
+  - model_name: local          # default used by /ai.json
+    litellm_params:
+      model: ollama_chat/llama3.1:8b-instruct-q4_K_M
+      api_base: http://localhost:11434
+  - model_name: fast
+    litellm_params:
+      model: ollama_chat/gemma2:2b
+      api_base: http://localhost:11434
+  - model_name: qwen
+    litellm_params:
+      model: ollama_chat/qwen3.5:latest
+      api_base: http://localhost:11434
+
+general_settings:
+  master_key: sk-change-me   # the X4 sends this as its Bearer key
+
+litellm_settings:
+  request_timeout: 180

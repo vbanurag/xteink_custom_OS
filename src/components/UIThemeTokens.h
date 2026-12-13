@@ -3,6 +3,7 @@
 #include <FreeInkUIGfxRenderer.h>
 
 #include "UITheme.h"
+#include "CrossPointSettings.h"
 
 // Merges the active UITheme's shape (row gaps, radii, insets, selection
 // style) with the uiScale-derived sizes into FreeInkUI theme tokens: the
@@ -43,5 +44,6 @@ inline freeink::ui::ThemeTokens uiThemeTokens(const freeink::ui::GfxRendererTarg
   tokens.sheetRadius = static_cast<uint8_t>(metrics.sheetRadius);
   tokens.capsuleRadius = static_cast<uint8_t>(metrics.capsuleRadius);
   tokens.bodyText.bold = metrics.listTitleBold;
+  if (SETTINGS.uiTheme == CrossPointSettings::SLATE) tokens.listSeparator = fui::Paint::solid(fui::Color::Black);
   return tokens;
 }

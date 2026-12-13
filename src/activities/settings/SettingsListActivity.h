@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <string>
 
 #include "SettingsSection.h"
 #include "activities/UiListActivity.h"
@@ -13,6 +14,7 @@ class SettingsListActivity final : public UiListActivity {
   SettingsSection pendingSection;
 
   std::array<freeink::ui::ListItem, SETTINGS_SECTION_COUNT> rowItems_{};
+  std::string displaySummary_;  // live "Theme · Light/Dark" line for Display
 
   void rebuildRows();
   void openSection(SettingsSection section);

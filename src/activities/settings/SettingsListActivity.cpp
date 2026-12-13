@@ -7,7 +7,9 @@
 #include <algorithm>
 
 #include "MappedInputManager.h"
+#include "CrossPointSettings.h"
 #include "SettingsActivity.h"
+#include "SettingsList.h"
 #include "components/UITheme.h"
 #include "components/UiAppHelpers.h"
 
@@ -18,6 +20,11 @@ constexpr int16_t ICON_SIZE = 32;
 // Row icons, indexed by SettingsSection.
 constexpr const freeink::Icon* SECTION_ICONS[SETTINGS_SECTION_COUNT] = {
     &icon_settings_32, &icon_smartphone_32, &icon_book_open_32, &icon_pointer_32, &icon_library_32, &icon_wifi_32,
+};
+// One-line summaries under each section (Display's is built live).
+constexpr StrId SECTION_DESCS[SETTINGS_SECTION_COUNT] = {
+    StrId::STR_SETTINGS_DESC_GENERAL,  StrId::STR_NONE_OPT,         StrId::STR_SETTINGS_DESC_READER,
+    StrId::STR_SETTINGS_DESC_CONTROLS, StrId::STR_SETTINGS_DESC_LIBRARY, StrId::STR_SETTINGS_DESC_NETWORK,
 };
 }  // namespace
 
@@ -48,9 +55,15 @@ void SettingsListActivity::loop() {
 // Rebuilds row labels; call when entering and after a section returns (the
 // UI language may have changed).
 void SettingsListActivity::rebuildRows() {
+  const auto themes = homeThemeValues();
+  displaySummary_ = SETTINGS.uiTheme < themes.size() ? I18N.get(themes[SETTINGS.uiTheme]) : "";
+  displaySummary_ += " \xC2\xB7 ";  // middle dot
+  displaySummary_ += SETTINGS.screenInverted ? tr(STR_DARK) : tr(STR_LIGHT);
   for (size_t i = 0; i < SETTINGS_SECTION_COUNT; ++i) {
     auto& item = rowItems_[i];
     item.label = I18N.get(SETTINGS_SECTION_TITLES[i]);
+    item.subtitle = static_cast<SettingsSection>(i) == SettingsSection::Display ? displaySummary_.c_str()
+                                                                                 : I18N.get(SECTION_DESCS[i]);
     item.icon = fui::bitmapFromIcon(*SECTION_ICONS[i]);
     item.actionValue = static_cast<int16_t>(i);
   }
