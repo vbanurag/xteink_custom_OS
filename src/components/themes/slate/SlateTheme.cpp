@@ -52,7 +52,42 @@ void SlateTheme::drawButtonMenu(GfxRenderer& renderer, Rect rect, int buttonCoun
   }
   // Hairline above the launcher, BOOX-style section rule; skipped right under a
   // header, which already draws its own rule.
-  if (rect.y - 4 > SlateMetrics::values.topPadding + SlateMetrics::values.headerHeight + 12) {
+  if (rect.y - 4 > SlateMetrics::values.topPadding + SlateMetrics::values.headerHeight + 40) {
     renderer.drawLine(rect.x + pad, rect.y - 4, rect.x + rect.width - pad, rect.y - 4, true);
   }
+}
+
+void SlateTheme::drawButtonHints(GfxRenderer& renderer, const char* btn1, const char* btn2, const char* btn3,
+                                 const char* btn4) const {
+  if (buttonHintsHidden()) return;
+  const GfxRenderer::Orientation orig = renderer.getOrientation();
+  renderer.setOrientation(GfxRenderer::Orientation::Portrait);
+
+  // BOOX-style command bar: one hairline, plain labels under each key, and
+  // only the Confirm key (btn2) drawn as a solid key.
+  const int pageHeight = renderer.getScreenHeight();
+  const int bandTop = pageHeight - SlateMetrics::values.buttonHintsHeight;
+  constexpr int buttonWidth = 80;
+  constexpr int keyHeight = 28;
+  const int keyY = bandTop + (SlateMetrics::values.buttonHintsHeight - keyHeight) / 2 + 1;
+  const int* positions = hintPositions(renderer);
+  const char* labels[] = {btn1, btn2, btn3, btn4};
+  const bool grayscale = renderer.getRenderMode() != GfxRenderer::BW && !renderer.grayPlanesAreAbsolute();
+
+  if (!grayscale) {
+    renderer.fillRect(0, bandTop, renderer.getScreenWidth(), pageHeight - bandTop, false);
+    renderer.drawLine(0, bandTop, renderer.getScreenWidth() - 1, bandTop, true);
+  }
+  for (int i = 0; i < 4; i++) {
+    if (labels[i] == nullptr || labels[i][0] == '\0') continue;
+    const int x = positions[i];
+    const bool primary = i == 1;
+    if (grayscale) {
+      renderer.fillRect(x, keyY, buttonWidth, keyHeight, true);
+      continue;
+    }
+    if (primary) renderer.fillRoundedRect(x, keyY, buttonWidth, keyHeight, 4, Color::Black);
+    drawHintLabel(renderer, SMALL_FONT_ID, labels[i], x, buttonWidth, keyY, keyHeight, !primary);
+  }
+  renderer.setOrientation(orig);
 }

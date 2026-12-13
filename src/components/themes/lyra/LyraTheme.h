@@ -104,6 +104,8 @@ class LyraTheme : public BaseTheme {
  protected:
   static constexpr int menuIconSize = 32;
   static const uint8_t* iconBitmap(UIIcon icon);
+  // Left x of each front-button hint (4 entries), aligned to the physical keys.
+  static const int* hintPositions(const GfxRenderer& renderer);
   // Draws a menu icon with each pixel as a scale x scale block (white when !black).
   static void drawScaledIcon(const GfxRenderer& renderer, UIIcon icon, int x, int y, int scale, bool black);
 };

@@ -67,6 +67,14 @@ const uint8_t* iconForName(UIIcon icon) {
 
 const uint8_t* LyraTheme::iconBitmap(UIIcon icon) { return iconForName(icon); }
 
+const int* LyraTheme::hintPositions(const GfxRenderer& renderer) {
+  // Left edges of the four front-button hints, keyed to the portrait panel
+  // width: the 528-wide X3 gets more spacing than the 480-wide boards.
+  static constexpr int narrow[] = {58, 146, 254, 342};
+  static constexpr int wide[] = {65, 157, 291, 383};
+  return renderer.getScreenWidth() >= 528 ? wide : narrow;
+}
+
 void LyraTheme::drawScaledIcon(const GfxRenderer& renderer, UIIcon icon, int x, int y, int scale, bool black) {
   const uint8_t* bmp = iconForName(icon);
   if (!bmp) return;
@@ -132,29 +140,24 @@ void LyraTheme::drawButtonHints(GfxRenderer& renderer, const char* btn1, const c
   renderer.setOrientation(GfxRenderer::Orientation::Portrait);
 
   const int pageHeight = renderer.getScreenHeight();
+  // Floating pills above the bottom edge; the Confirm key (btn2) is the
+  // primary action and is filled. Unused buttons draw nothing.
   constexpr int buttonWidth = 80;
-  constexpr int buttonHeight = LyraMetrics::values.buttonHintsHeight;
-  constexpr int buttonY = LyraMetrics::values.buttonHintsHeight;  // Distance from bottom
-  // Keyed to the portrait panel width: the 528-wide X3 gets more spacing than
-  // the 480-wide boards (X4, X4 Pro, and the other 800x480 panels).
-  constexpr int narrowButtonPositions[] = {58, 146, 254, 342};
-  constexpr int wideButtonPositions[] = {65, 157, 291, 383};
-  const int* buttonPositions = renderer.getScreenWidth() >= 528 ? wideButtonPositions : narrowButtonPositions;
+  constexpr int pillHeight = 30;
+  const int pillY = pageHeight - pillHeight - 5;
+  const int* buttonPositions = hintPositions(renderer);
   const char* labels[] = {btn1, btn2, btn3, btn4};
   const bool grayscale = renderer.getRenderMode() != GfxRenderer::BW && !renderer.grayPlanesAreAbsolute();
 
   for (int i = 0; i < 4; i++) {
+    if (labels[i] == nullptr || labels[i][0] == '\0') continue;
     const int x = buttonPositions[i];
-    if (labels[i] != nullptr && labels[i][0] != '\0') {
-      // Draw the filled background and border for a FULL-sized button
-      renderer.fillRoundedRect(x, pageHeight - buttonY, buttonWidth, buttonHeight, cornerRadius,
-                               grayscale ? Color::Black : Color::White);
-      if (grayscale) continue;
-      renderer.drawRoundedRect(x, pageHeight - buttonY, buttonWidth, buttonHeight, 1, cornerRadius, true, true, false,
-                               false, true);
-      drawHintLabel(renderer, SMALL_FONT_ID, labels[i], x, buttonWidth, pageHeight - buttonY, buttonHeight);
-    }
-    // Unused buttons draw nothing: a cleaner footer than empty stub tabs.
+    const bool primary = i == 1;
+    renderer.fillRoundedRect(x, pillY, buttonWidth, pillHeight, pillHeight / 2,
+                             grayscale || primary ? Color::Black : Color::White);
+    if (grayscale) continue;
+    if (!primary) renderer.drawRoundedRect(x, pillY, buttonWidth, pillHeight, 1, pillHeight / 2, true);
+    drawHintLabel(renderer, SMALL_FONT_ID, labels[i], x, buttonWidth, pillY, pillHeight, !primary);
   }
 
   renderer.setOrientation(orig_orientation);

@@ -17,13 +17,13 @@ Everything below runs on the stock X4: an ESP32-C3 with about 380 KB of RAM and
 
 All screenshots are taken from the device's framebuffer over USB serial, at 480 × 800.
 
-| Home (Lyra) | Apps | To-do | Settings |
+| Home (Lyra) | Apps | To-do | Night mode |
 |---|---|---|---|
-| ![Home](docs/screenshots/lyra-home.png) | ![Apps](docs/screenshots/lyra-apps.png) | ![To-do](docs/screenshots/lyra-todo.png) | ![Settings](docs/screenshots/lyra-settings.png) |
+| ![Home](docs/screenshots/lyra-home.png) | ![Apps](docs/screenshots/lyra-apps.png) | ![To-do](docs/screenshots/lyra-todo.png) | ![Night mode](docs/screenshots/lyra-home-night.png) |
 
-| Slate: Home | Slate: Settings | Slate: Display | Night mode |
-|---|---|---|---|
-| ![Slate home](docs/screenshots/slate-home.png) | ![Slate settings](docs/screenshots/slate-settings.png) | ![Slate display](docs/screenshots/slate-display.png) | ![Night mode](docs/screenshots/lyra-home-night.png) |
+| Slate: Home | Slate: Settings | Slate: Display |
+|---|---|---|
+| ![Slate home](docs/screenshots/slate-home.png) | ![Slate settings](docs/screenshots/slate-settings.png) | ![Slate display](docs/screenshots/slate-display.png) |
 
 | Classic | RoundedRaff |
 |---|---|
@@ -49,8 +49,8 @@ Transfer, or by taking the SD card out.
 
 | Theme | Look |
 |---|---|
-| **Lyra** (redesigned) | Home menu as 2-column tiles with large icons. The selected item is solid black with white text. Outlined continue-reading card. |
-| **Slate** (new) | Paper-white and inspired by BOOX. A borderless 3-column icon launcher, full-width list rows with hairline dividers, near-square corners. |
+| **Lyra** (redesigned) | Home menu as 2-column tiles with large icons. The selected item is solid black with white text. Outlined continue-reading card. Button hints are rounded pills, with the Select key filled black. |
+| **Slate** (new) | Paper-white and inspired by BOOX. A borderless 3-column icon launcher, full-width list rows with hairline dividers, near-square corners, and a command bar with a hairline, plain labels and a solid Select key. |
 | Lyra Extended, Classic, RoundedRaff | Same as upstream CrossPoint |
 
 Any theme can be combined with Night Mode, so there are light and dark versions of every theme.
