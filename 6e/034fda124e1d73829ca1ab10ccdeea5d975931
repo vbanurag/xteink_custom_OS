@@ -1,0 +1,24 @@
+src/activities/home/HomeActivity.h
+  s_8507d338579220::t_beaef778eb43e8 31-37
+src/activities/home/HomeActivity.cpp
+  s_8507d338579220::t_beaef778eb43e8 283-288,290-295,492-493,577-586,605-613,617-618,620,623-634
+  s_8507d338579220::t_6ed549f2dbe8eb 614-616,619,621-622
+README.md
+  s_8507d338579220::t_f53f253603bc2b 52-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6e034fda124e1d73829ca1ab10ccdeea5d975931",
+  "prompts": {},
+  "sessions": {
+    "s_8507d338579220": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0cc688d-4fdb-469a-b4b8-441cdcf21f92",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "anurag sharma <anurag1.sharma@1mg.com>"
+    }
+  }
+}
