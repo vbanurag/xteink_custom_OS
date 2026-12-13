@@ -1,0 +1,129 @@
+src/components/UITheme.cpp
+  s_8507d338579220::t_7eedf247e643e8 21,68-71
+  s_8507d338579220::t_373fb32b3e90b8 72
+src/components/themes/slate/SlateTheme.cpp
+  s_8507d338579220::t_7eedf247e643e8 1-52,56-58
+  s_8507d338579220::t_56ec040295215c 53-55
+src/components/CoverGridHomeUi.h
+  s_8507d338579220::t_604fabca143b18 66
+src/components/themes/slate/SlateTheme.h
+  s_8507d338579220::t_7eedf247e643e8 1-35
+src/activities/ActivityManager.h
+  s_8507d338579220::t_b7d12f02bfe971 21
+src/activities/apps/AppsActivity.h
+  s_8507d338579220::t_9ab4294e81731d 3-4,7-8,14-15,18-19,24,31-32
+  s_8507d338579220::t_b033dd38dc53e0 17,29
+  s_8507d338579220::t_b1c475e333ea17 1-2,5-6,9-13,16,20-23,34
+  s_8507d338579220::t_ca11e9a19ec51b 25-28,33
+  s_8507d338579220::t_9fbccfc02a9e3c 30
+src/activities/apps/TinyAiActivity.cpp
+  s_8507d338579220::t_37ee6c8b0850b0 1-13,15-25,34-92,94-121,125,129,133-134
+  s_8507d338579220::t_f68eff941cdd4b 14,26-33,93,122-124,126-128,130-132
+src/activities/ActivityManager.cpp
+  s_8507d338579220::t_b7d12f02bfe971 387-388
+src/activities/apps/AppUi.h
+  s_8507d338579220::t_66a55e98d2d52a 1-62
+lib/GfxRenderer/GfxRenderer.h
+  s_8507d338579220::t_ad802135f0fd08 336
+src/CrossPointSettings.h
+  s_8507d338579220::t_7eedf247e643e8 210
+src/SettingsList.h
+  s_8507d338579220::t_7eedf247e643e8 284-288
+tools/x4-ai/ai.example.json
+  s_8507d338579220::t_d8bbd83f60623c 1-6
+lib/I18n/translations/english.yaml
+  s_8507d338579220::t_7eedf247e643e8 658
+  s_8507d338579220::t_e37d434c2e6f72 15-23,26,29,32-38
+  s_8507d338579220::t_b033dd38dc53e0 24-25
+  s_8507d338579220::t_91f257aef707d3 28,30-31
+  s_8507d338579220::t_4978ebe20db804 39-40
+  s_8507d338579220::t_b7d12f02bfe971 12-14,27
+  s_8507d338579220::t_0ee3f4d06acbf7 659-663
+tools/x4-ai/.gitignore
+  s_8507d338579220::t_d8bbd83f60623c 1-6
+src/activities/home/HomeActivity.h
+  s_8507d338579220::t_b7d12f02bfe971 61-62,74,85
+src/activities/apps/AskAiActivity.h
+  s_8507d338579220::t_254575a6a43444 1-27,30-32
+  s_8507d338579220::t_e37d434c2e6f72 28-29
+tools/x4-ai/start.sh
+  s_8507d338579220::t_d8bbd83f60623c 1-3
+src/components/CoverGridHomeUi.cpp
+  s_8507d338579220::t_604fabca143b18 15,292,294
+src/activities/apps/TinyAiActivity.h
+  s_8507d338579220::t_c20679791bd416 1-25,29-43
+  s_8507d338579220::t_f68eff941cdd4b 26-28
+tools/x4-ai/tinyllm/host_test.cpp
+  s_8507d338579220::t_d8bbd83f60623c 1-36
+README.md
+  s_8507d338579220::t_c4ee4445bfed59 1,3-5,7-11,13-14,16,18,20-22,24-26,28-30,32,34,36-43,45-46,48,50-54,56,58,60-61,63,65,67-70,73-75,77,79-80,83-87,90-92,94-95,97,99-101,103-108,111-112,114,116-123,125,127-130,132
+src/activities/apps/LineFileActivity.h
+  s_8507d338579220::t_23c269ca36128d 1-10,14-15,23-28,33-36,38-47,50
+  s_8507d338579220::t_fe64e89a3491c4 11-13,16-22,29-32,37,48-49
+src/components/UIThemeTokens.h
+  s_8507d338579220::t_3d45a173538825 6,47
+lib/GfxRenderer/GfxRenderer.cpp
+  s_8507d338579220::t_ad802135f0fd08 1568,1582
+lib/TinyLlm/TinyLlm.h
+  s_8507d338579220::t_291a6add720e4f 1-55
+src/components/themes/lyra/LyraTheme.h
+  s_8507d338579220::t_ad802135f0fd08 27
+  s_8507d338579220::t_9a98022d6451f1 7-8,17,20-22,24-26,31-32,36-37,55,63-64,74,81-83
+  s_8507d338579220::t_7eedf247e643e8 103-108
+src/activities/apps/AskAiActivity.cpp
+  s_8507d338579220::t_94e8a069837f44 1-15,17-95,97-110,112-153,162-186,194-195
+  s_8507d338579220::t_e37d434c2e6f72 16,96,111,154-161,187-193
+lib/TinyLlm/TinyLlm.cpp
+  s_8507d338579220::t_d28f33cbb3441c 1-291
+src/activities/home/HomeActivity.cpp
+  s_8507d338579220::t_7eedf247e643e8 295-296
+  s_8507d338579220::t_604fabca143b18 590
+  s_8507d338579220::t_b7d12f02bfe971 27,33,379-381,588,640-641
+src/activities/apps/LineFileActivity.cpp
+  s_8507d338579220::t_0fb7378d6ec5f1 1-7,9-20,23,25-40,53-66,69,71,84,93,98,114-118,121,123-124,130-131,134-176
+  s_8507d338579220::t_e34e4f3da6c390 8,21-22,24,41-52,67-68,70,72-83,85-92,95-97,99-106,108-113,119-120,122,125-129,132-133
+  s_8507d338579220::t_efcee0e285dff2 94
+  s_8507d338579220::t_28dfda1f86519f 107
+src/activities/settings/SettingsListActivity.cpp
+  s_8507d338579220::t_0ee3f4d06acbf7 10,12,24-28,58-61,65-66
+src/activities/settings/SettingsListActivity.h
+  s_8507d338579220::t_0ee3f4d06acbf7 4,17
+tools/x4-ai/config.example.yaml
+  s_8507d338579220::t_d8bbd83f60623c 1-21
+src/activities/apps/AppsActivity.cpp
+  s_8507d338579220::t_81adffacdcd260 7
+  s_8507d338579220::t_b033dd38dc53e0 14,45-46,48,50-52,70-75,78,81-82,103-115
+  s_8507d338579220::t_ca11e9a19ec51b 3,16,61-69,122-153,155
+  s_8507d338579220::t_c3e9d641c4d497 1-2,5-6,11,13,15,17-22,84-87,120-121,154,156-166,168-172
+  s_8507d338579220::t_91f257aef707d3 10
+  s_8507d338579220::t_7eedf247e643e8 47,49,76-77,79-80
+  s_8507d338579220::t_aeab3875f64a43 4,8-9,23-44,53-60,83,88-102,116-118,167
+  s_8507d338579220::t_4978ebe20db804 12,119
+src/components/themes/lyra/LyraTheme.cpp
+  s_8507d338579220::t_9a98022d6451f1 33,157
+  s_8507d338579220::t_7eedf247e643e8 68-83,360,365
+  s_8507d338579220::t_184ef8ac636f4b 275
+  s_8507d338579220::t_ad802135f0fd08 277-283,294,302,307,314,316-318,385-391,404,409
+  s_8507d338579220::t_95d78363bee4bd 336-359,361-364,366-375
+  s_8507d338579220::t_6cede3e8bdbb1d 276
+tools/x4-ai/tinyllm/pack.py
+  s_8507d338579220::t_d8bbd83f60623c 1-10
+docs/CROSSPOINT_README.md
+  s_8507d338579220::t_0fe222894d1fcc 1-303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "10942b86874db4f696881ab6064a6a1caa93cc94",
+  "prompts": {},
+  "sessions": {
+    "s_8507d338579220": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0cc688d-4fdb-469a-b4b8-441cdcf21f92",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "anurag sharma <anurag1.sharma@1mg.com>"
+    }
+  }
+}
