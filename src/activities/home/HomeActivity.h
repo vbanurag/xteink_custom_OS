@@ -28,6 +28,13 @@ class HomeActivity final : public Activity {
   }
   bool hasContinueReading = false;
   int continueReadingProgress = -1;
+  // Lyra/Slate carousel: the top card shows one recent book at a time; moving
+  // the selection through the books slides the card, dots mark the position.
+  static constexpr int CAROUSEL_BOOKS = 5;
+  bool carousel = false;
+  int carouselIndex = 0;        // book shown in the card
+  int shownCarouselIndex = -1;  // book the cached cover snapshot belongs to
+  std::vector<int> bookProgress;
   bool coverRendered = false;      // Track if cover has been rendered once
   bool coverBufferStored = false;  // Track if cover buffer is stored
   uint8_t* coverBuffer = nullptr;  // HomeActivity's own buffer for cover image

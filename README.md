@@ -49,8 +49,8 @@ Transfer, or by taking the SD card out.
 
 | Theme | Look |
 |---|---|
-| **Lyra** (redesigned) | Home menu as 2-column tiles with large icons. The selected item is solid black with white text. Outlined continue-reading card. Button hints are rounded pills, with the Select key filled black. |
-| **Slate** (new) | Paper-white and inspired by BOOX. A borderless 3-column icon launcher, full-width list rows with hairline dividers, near-square corners, and a command bar with a hairline, plain labels and a solid Select key. |
+| **Lyra** (redesigned) | A carousel of your 5 most recent books, which you step through with Up/Down, with a position indicator. Home menu as 2-column tiles with large icons. The selected item is solid black with white text. Outlined continue-reading card. Button hints are rounded pills, with the Select key filled black. |
+| **Slate** (new) | Paper-white and inspired by BOOX. The same recent-books carousel, a borderless 3-column icon launcher, full-width list rows with hairline dividers, near-square corners, and a command bar with a hairline, plain labels and a solid Select key. |
 | Lyra Extended, Classic, RoundedRaff | Same as upstream CrossPoint |
 
 Any theme can be combined with Night Mode, so there are light and dark versions of every theme.

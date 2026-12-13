@@ -280,8 +280,19 @@ void HomeActivity::onEnter() {
     coverGridUi = makeUniqueNoThrow<CoverGridHomeUi>(renderer);
     if (!coverGridUi) LOG_ERR("HOME", "OOM: cover grid UI; using standard home");
   }
-  loadRecentBooks(coverGridUi ? CoverGridHomeUi::MAX_BOOKS : metrics.homeRecentBooksCount);
+  carousel = !coverGridUi && metrics.homeRecentBooksCount == 1 &&
+             (SETTINGS.uiTheme == CrossPointSettings::LYRA || SETTINGS.uiTheme == CrossPointSettings::COVER_GRID ||
+              SETTINGS.uiTheme == CrossPointSettings::SLATE);
+  loadRecentBooks(coverGridUi ? CoverGridHomeUi::MAX_BOOKS
+                  : carousel  ? CAROUSEL_BOOKS
+                              : metrics.homeRecentBooksCount);
   hasContinueReading = !recentBooks.empty();
+  carouselIndex = 0;
+  shownCarouselIndex = -1;
+  bookProgress.clear();
+  if (carousel) {
+    for (const auto& book : recentBooks) bookProgress.push_back(loadBookProgress(book.path));
+  }
   if (coverGridUi) {
     fillCoverGridFromLibrary();
     resolveGridCoverPaths();
@@ -478,7 +489,8 @@ void HomeActivity::loop() {
     // No touch-down highlight: repainting it cost a full panel refresh before
     // the tap's own. The tap selects and activates in one refresh.
     if (coverTouch != MappedInputManager::RowTouch::Down) {
-      selectorIndex = touchedBook;
+      // The carousel card is one column showing the current book.
+      selectorIndex = carousel && touchedBook == 0 ? carouselIndex : touchedBook;
       haptic_feedback::touchAction();
       activateSelection();
     }
@@ -562,6 +574,16 @@ void HomeActivity::render(RenderLock&&) {
     freeCoverBuffer();
     coverRendered = false;
   }
+  if (carousel && !recentBooks.empty()) {
+    if (selectorIndex < static_cast<int>(recentBooks.size())) carouselIndex = selectorIndex;
+    carouselIndex = std::min(carouselIndex, static_cast<int>(recentBooks.size()) - 1);
+    // The cached snapshot holds the previous book's cover: redraw from SD.
+    if (carouselIndex != shownCarouselIndex) {
+      freeCoverBuffer();
+      coverRendered = false;
+      shownCarouselIndex = carouselIndex;
+    }
+  }
   bool bufferRestored = coverRendered && coverBufferStored && restoreCoverBuffer();
 
   // Band spans topPadding..homeTopPadding: the cover tile starts at the fixed
@@ -580,9 +602,36 @@ void HomeActivity::render(RenderLock&&) {
   coverRectW = content.width;
   coverRectH = metrics.homeCoverTileHeight;
 
-  GUI.drawRecentBookCover(renderer, Rect{content.x, metrics.homeTopPadding, content.width, metrics.homeCoverTileHeight},
-                          recentBooks, selectorIndex, coverRendered, coverBufferStored, bufferRestored,
-                          std::bind(&HomeActivity::storeCoverBuffer, this), continueReadingProgress);
+  if (carousel && !recentBooks.empty()) {
+    // The theme draws the first book it is given: hand it just the current one.
+    const std::vector<RecentBook> shown{recentBooks[carouselIndex]};
+    GUI.drawRecentBookCover(
+        renderer, Rect{content.x, metrics.homeTopPadding, content.width, metrics.homeCoverTileHeight}, shown,
+        selectorIndex == carouselIndex ? 0 : -1, coverRendered, coverBufferStored, bufferRestored,
+        std::bind(&HomeActivity::storeCoverBuffer, this), bookProgress[carouselIndex]);
+    const int count = static_cast<int>(recentBooks.size());
+    if (count > 1) {
+      // Position indicator under the card: the current book is a filled pill.
+      constexpr int dot = 8, active = 22, gap = 8;
+      const int total = (count - 1) * (dot + gap) + active;
+      int x = content.x + (content.width - total) / 2;
+      const int y = metrics.homeTopPadding + metrics.homeCoverTileHeight + 4;
+      for (int i = 0; i < count; i++) {
+        if (i == carouselIndex) {
+          renderer.fillRoundedRect(x, y, active, dot, dot / 2, Color::Black);
+          x += active + gap;
+        } else {
+          renderer.drawRoundedRect(x, y, dot, dot, 1, dot / 2, true);
+          x += dot + gap;
+        }
+      }
+    }
+  } else {
+    GUI.drawRecentBookCover(renderer,
+                            Rect{content.x, metrics.homeTopPadding, content.width, metrics.homeCoverTileHeight},
+                            recentBooks, selectorIndex, coverRendered, coverBufferStored, bufferRestored,
+                            std::bind(&HomeActivity::storeCoverBuffer, this), continueReadingProgress);
+  }
 
   // Build menu items dynamically
   std::vector<const char*> menuItems = {tr(STR_BROWSE_FILES), tr(STR_LIBRARY), tr(STR_FILE_TRANSFER), tr(STR_APPS),
