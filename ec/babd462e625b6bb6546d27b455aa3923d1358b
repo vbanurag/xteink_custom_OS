@@ -1,0 +1,32 @@
+src/components/themes/BaseTheme.cpp
+  s_8507d338579220::t_ade78f8f6733b9 187,195,209
+src/components/themes/slate/SlateTheme.cpp
+  s_8507d338579220::t_ade78f8f6733b9 59-93
+  s_8507d338579220::t_09cbc349c15699 55
+src/components/themes/slate/SlateTheme.h
+  s_8507d338579220::t_ade78f8f6733b9 35-36
+src/components/themes/lyra/LyraTheme.cpp
+  s_8507d338579220::t_ade78f8f6733b9 70-77,143-144,146-148,153,155-160
+src/components/themes/BaseTheme.h
+  s_8507d338579220::t_ade78f8f6733b9 257
+src/components/themes/lyra/LyraTheme.h
+  s_8507d338579220::t_ade78f8f6733b9 107-108
+README.md
+  s_8507d338579220::t_95dbad02d14900 20,22,24-26,52-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ecbabd462e625b6bb6546d27b455aa3923d1358b",
+  "prompts": {},
+  "sessions": {
+    "s_8507d338579220": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0cc688d-4fdb-469a-b4b8-441cdcf21f92",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "anurag sharma <anurag1.sharma@1mg.com>"
+    }
+  }
+}
